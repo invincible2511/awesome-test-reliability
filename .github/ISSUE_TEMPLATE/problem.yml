@@ -1,0 +1,11 @@
+name: Something is wrong
+description: A dead link, an outdated description, or an entry that should not be here
+labels: [correction]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Name the entry. If you know the right text or link, add it.
+    validations:
+      required: true

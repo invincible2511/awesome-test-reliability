@@ -1,0 +1,60 @@
+# Looks for dead links and abandoned projects, and keeps one issue about them.
+name: upkeep
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: upkeep
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        id: links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          args: --config lychee.toml README.md CONTRIBUTING.md
+          output: links.md
+          fail: false
+      - name: Projects
+        id: projects
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          python3 scripts/check.py projects > projects.md || code=$?
+          # 1 means that it found something; without any output it crashed.
+          if [ "$code" -gt 1 ] || { [ "$code" = 1 ] && [ ! -s projects.md ]; }; then exit "$code"; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LINKS: ${{ steps.links.outputs.exit_code }}
+          PROJECTS: ${{ steps.projects.outputs.code }}
+        run: |
+          title="Entries that need a look"
+          number=$(gh issue list --state open --label upkeep --json number --jq '.[0].number // empty')
+          if [ "$LINKS" = 0 ] && [ "$PROJECTS" = 0 ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "The last check found nothing."; fi
+            exit 0
+          fi
+          {
+            echo "The weekly check found these. Help is welcome: open the link, find a better one, or say that the entry should go."
+            if [ "$PROJECTS" != 0 ]; then echo; echo "## Projects"; echo; cat projects.md; fi
+            if [ "$LINKS" != 0 ]; then echo; echo "## Links"; echo; head -c 50000 links.md; fi
+          } > body.md
+          gh label create upkeep --color 0e8a16 --description "Found by the weekly check" --force
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$title" --label upkeep --body-file body.md
+          fi

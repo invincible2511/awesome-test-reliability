@@ -1,0 +1,11 @@
+name: Something is missing
+description: You have a problem with your tests and found nothing here that helps
+labels: [gap]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to solve?
+      description: Which language and test runner do you use, and what goes wrong?
+    validations:
+      required: true

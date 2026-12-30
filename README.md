@@ -79,12 +79,12 @@ Open source tools that find flaky tests, or keep them from failing the build whi
 
 - [Captain](https://github.com/rwx-research/captain) - Command that retries failed tests, quarantines the tests you list and splits test files. Some features need the vendor's cloud. `MIT`
 - [flaketrap](https://github.com/invincible2511/flaketrap) - Self-hosted server and command that reads JUnit XML from any runner, finds flaky tests and quarantines them. By the maintainer of this list. `Apache-2.0`
-- [FlaPy](https://github.com/se2p/FlaPy) - Research tool that finds flaky tests in Python projects by rerunning them. `LGPL-3.0`
 - [Flaky Test Handler](https://github.com/jenkinsci/flaky-test-handler-plugin) - Jenkins plugin that reruns failed tests and shows statistics, mainly for Git and Maven. `Apache-2.0`
 - [flaky-quarantine](https://github.com/nathaniel-bishop/flaky-quarantine) - GitHub Action and command that needs no server and keeps its state on a branch of your repository. `MIT`
+- [FlaPy](https://github.com/se2p/FlaPy) - Research tool that finds flaky tests in Python projects by rerunning them. `LGPL-3.0`
+- [pytest-xflaky](https://github.com/Tesorio/pytest-xflaky) - Collects pytest reports and opens pull requests that quarantine flaky tests. `MIT`
 - [Quarantine](https://github.com/flexport/quarantine) - Disables flaky RSpec tests until they are reliable again. Depends on the archived rspec-retry. `MIT`
 - [RSpec Tracer](https://github.com/avmnu-sng/rspec-tracer) - Tracks what each RSpec example depends on, reports flaky ones and can skip unaffected ones. `MIT`
-- [pytest-xflaky](https://github.com/Tesorio/pytest-xflaky) - Collects pytest reports and opens pull requests that quarantine flaky tests. `MIT`
 
 ## Commercial services
 
@@ -108,8 +108,8 @@ A retry keeps the build green, but it can also hide a real bug. Prefer runners t
 - [Bazel](https://bazel.build/docs/user-manual#flaky-test-attempts) - `--flaky_test_attempts` reports tests that pass later as FLAKY.
 - [cargo-nextest](https://nexte.st/docs/features/retries/) - Retries and flaky test handling for Rust.
 - [Cypress](https://docs.cypress.io/app/guides/test-retries) - Attempts, and which hooks run again.
-- [Gradle Test Retry](https://github.com/gradle/test-retry-gradle-plugin) - Retries failed tests in the same Gradle task. `Apache-2.0`
 - [gotestsum](https://github.com/gotestyourself/gotestsum) - Go test runner that can rerun failed tests and writes JUnit XML. `Apache-2.0`
+- [Gradle Test Retry](https://github.com/gradle/test-retry-gradle-plugin) - Retries failed tests in the same Gradle task. `Apache-2.0`
 - [Jest](https://jestjs.io/docs/jest-object#jestretrytimesnumretries-options) - `jest.retryTimes`.
 - [JUnit Pioneer](https://junit-pioneer.org/docs/retrying-test/) - `@RetryingTest` for JUnit Jupiter. `EPL-2.0`
 - [Maven Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html) - `rerunFailingTestsCount`.
@@ -184,9 +184,9 @@ Tools that make a rare failure happen often enough to study it.
 
 ### Formats
 
+- [Common Test Report Format](https://ctrf.io/) - Open JSON format for test reports.
 - [JUnit XML format](https://llg.cubic.org/docs/junit/) - Description of the format and how Jenkins reads it.
 - [JUnit XML format and examples](https://github.com/sembi-oss/junitxml) - Elements, attributes and common conventions, with examples.
-- [Common Test Report Format](https://ctrf.io/) - Open JSON format for test reports.
 
 ### Viewers
 
