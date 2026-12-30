@@ -1,0 +1,14 @@
+no_progress = true
+include_fragments = "anchor-only"
+max_retries = 3
+timeout = 30
+# A site that is down for a moment must not fail a pull request. The weekly
+# check does report it.
+accept = ["200..=299", 429, "500..=599"]
+# These sites answer programs with an error although the pages exist.
+exclude = [
+  '^https://medium\.com/',
+  '^https://www\.uber\.com/',
+  '^https://www\.microsoft\.com/en-us/research/',
+  '^https://example\.com',
+]

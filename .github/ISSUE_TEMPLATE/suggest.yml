@@ -1,0 +1,26 @@
+name: Suggest an entry
+description: An article, a paper, a talk or a tool that belongs in the list
+labels: [suggestion]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How does it help?
+      description: One or two sentences are enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: own
+    attributes:
+      label: Is it your own work?
+      description: Both are welcome. We only want to know.
+      options: ["No", "Yes"]
+    validations:
+      required: true

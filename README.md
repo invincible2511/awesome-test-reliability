@@ -6,20 +6,11 @@ A test suite is only useful when people trust it. This list collects explanation
 
 Every link was opened and checked before it was added. Commercial services have their own section. Corrections and suggestions are welcome, see [contributing](CONTRIBUTING.md).
 
-## Where to start
-
-| Your problem | Look at |
-|---|---|
-| A test sometimes fails and you do not know why | [Introductions](#introductions), then [Hidden state and test order](#hidden-state-and-test-order) |
-| It passes alone but fails with the others | [Hidden state and test order](#hidden-state-and-test-order) |
-| It depends on the time, the network or a slow page | [Repeatable tests](#repeatable-tests) |
-| Red builds block everyone while you look for the cause | [Detection and quarantine](#detection-and-quarantine), [Retries](#retries) |
-| You cannot see which tests fail most | [Test reports and history](#test-reports-and-history) |
-| The tests take too long | [Fewer and faster tests](#fewer-and-faster-tests) |
-| You have to convince your team | [How companies handle it](#how-companies-handle-it), [Research](#research) |
+<!--lint disable double-link-->
 
 ## Contents
 
+- [Where to start](#where-to-start)
 - [Introductions](#introductions)
 - [How companies handle it](#how-companies-handle-it)
 - [Research](#research)
@@ -31,6 +22,18 @@ Every link was opened and checked before it was added. Commercial services have 
 - [Test reports and history](#test-reports-and-history)
 - [Fewer and faster tests](#fewer-and-faster-tests)
 - [Books and talks](#books-and-talks)
+
+## Where to start
+
+| Your problem                                           | Look at                                                                                           |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| A test sometimes fails and you do not know why         | [Introductions](#introductions), then [Hidden state and test order](#hidden-state-and-test-order) |
+| It passes alone but fails with the others              | [Hidden state and test order](#hidden-state-and-test-order)                                       |
+| It depends on the time, the network or a slow page     | [Repeatable tests](#repeatable-tests)                                                             |
+| Red builds block everyone while you look for the cause | [Detection and quarantine](#detection-and-quarantine), [Retries](#retries)                        |
+| You cannot see which tests fail most                   | [Test reports and history](#test-reports-and-history)                                             |
+| The tests take too long                                | [Fewer and faster tests](#fewer-and-faster-tests)                                                 |
+| You have to convince your team                         | [How companies handle it](#how-companies-handle-it), [Research](#research)                        |
 
 ## Introductions
 
@@ -63,7 +66,7 @@ Every link was opened and checked before it was added. Commercial services have 
 - [An Empirical Analysis of Flaky Tests](https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf) (2014) - Root causes, from 201 commits that likely fixed flaky tests in 51 projects.
 - [DeFlaker](https://www.jonbell.net/publications/deflaker) - Marks a new failure as flaky when the test did not run any changed code.
 - [iDFlakies](https://mir.cs.illinois.edu/winglam/publications/2019/LamETAL19iDFlakies.pdf) (2019) - A framework to detect and partly classify flaky tests, with a dataset of 422 Java tests.
-- [Understanding Flaky Tests: The Developer's Perspective](https://arxiv.org/abs/1907.01466) (2019) - 21 professional developers classify 200 flaky tests that they fixed.
+- [Understanding Flaky Tests: The Developer's Perspective](https://arxiv.org/abs/1907.01466) (2019) - Classification by 21 professional developers of 200 flaky tests that they fixed.
 - [A Study on the Lifecycle of Flaky Tests](https://www.microsoft.com/en-us/research/publication/a-study-on-the-lifecycle-of-flaky-tests/) (2020) - Flaky tests in Microsoft projects.
 - [De-Flake Your Tests](https://research.google/pubs/de-flake-your-tests-automatically-locating-root-causes-of-flaky-tests-in-code-at-google/) (2020) - Finding the code that makes a test flaky, studied on 428 Google projects.
 - [An Empirical Study of Flaky Tests in Python](https://arxiv.org/abs/2101.09077) (2021) - How common they are in Python and why.
@@ -77,14 +80,14 @@ Every link was opened and checked before it was added. Commercial services have 
 
 Open source tools that find flaky tests, or keep them from failing the build while somebody fixes them.
 
-- [Captain](https://github.com/rwx-research/captain) - Command that retries failed tests, quarantines the tests you list and splits test files. Some features need the vendor's cloud. `MIT`
-- [flaketrap](https://github.com/invincible2511/flaketrap) - Self-hosted server and command that reads JUnit XML from any runner, finds flaky tests and quarantines them. By the maintainer of this list. `Apache-2.0`
-- [FlaPy](https://github.com/se2p/FlaPy) - Research tool that finds flaky tests in Python projects by rerunning them. `LGPL-3.0`
-- [Flaky Test Handler](https://github.com/jenkinsci/flaky-test-handler-plugin) - Jenkins plugin that reruns failed tests and shows statistics, mainly for Git and Maven. `Apache-2.0`
-- [flaky-quarantine](https://github.com/nathaniel-bishop/flaky-quarantine) - GitHub Action and command that needs no server and keeps its state on a branch of your repository. `MIT`
-- [Quarantine](https://github.com/flexport/quarantine) - Disables flaky RSpec tests until they are reliable again. Depends on the archived rspec-retry. `MIT`
-- [RSpec Tracer](https://github.com/avmnu-sng/rspec-tracer) - Tracks what each RSpec example depends on, reports flaky ones and can skip unaffected ones. `MIT`
-- [pytest-xflaky](https://github.com/Tesorio/pytest-xflaky) - Collects pytest reports and opens pull requests that quarantine flaky tests. `MIT`
+- [Captain](https://github.com/rwx-research/captain) - Command that retries failed tests, quarantines the tests you list and splits test files. Some features need the vendor's cloud. `MIT`.
+- [flaketrap](https://github.com/invincible2511/flaketrap) - Self-hosted server and command that reads JUnit XML from any runner, finds flaky tests and quarantines them. By the maintainer of this list. `Apache-2.0`.
+- [Flaky Test Handler](https://github.com/jenkinsci/flaky-test-handler-plugin) - Jenkins plugin that reruns failed tests and shows statistics, mainly for Git and Maven. `Apache-2.0`.
+- [flaky-quarantine](https://github.com/nathaniel-bishop/flaky-quarantine) - GitHub Action and command that needs no server and keeps its state on a branch of your repository. `MIT`.
+- [FlaPy](https://github.com/se2p/FlaPy) - Research tool that finds flaky tests in Python projects by rerunning them. `LGPL-3.0`.
+- [pytest-xflaky](https://github.com/Tesorio/pytest-xflaky) - Collects pytest reports and opens pull requests that quarantine flaky tests. `MIT`.
+- [Quarantine](https://github.com/flexport/quarantine) - Disables flaky RSpec tests until they are reliable again. Depends on the archived rspec-retry. `MIT`.
+- [RSpec Tracer](https://github.com/avmnu-sng/rspec-tracer) - Tracks what each RSpec example depends on, reports flaky ones and can skip unaffected ones. `MIT`.
 
 ## Commercial services
 
@@ -108,16 +111,16 @@ A retry keeps the build green, but it can also hide a real bug. Prefer runners t
 - [Bazel](https://bazel.build/docs/user-manual#flaky-test-attempts) - `--flaky_test_attempts` reports tests that pass later as FLAKY.
 - [cargo-nextest](https://nexte.st/docs/features/retries/) - Retries and flaky test handling for Rust.
 - [Cypress](https://docs.cypress.io/app/guides/test-retries) - Attempts, and which hooks run again.
-- [Gradle Test Retry](https://github.com/gradle/test-retry-gradle-plugin) - Retries failed tests in the same Gradle task. `Apache-2.0`
-- [gotestsum](https://github.com/gotestyourself/gotestsum) - Go test runner that can rerun failed tests and writes JUnit XML. `Apache-2.0`
-- [Jest](https://jestjs.io/docs/jest-object#jestretrytimesnumretries-options) - `jest.retryTimes`.
-- [JUnit Pioneer](https://junit-pioneer.org/docs/retrying-test/) - `@RetryingTest` for JUnit Jupiter. `EPL-2.0`
+- [gotestsum](https://github.com/gotestyourself/gotestsum) - Go test runner that can rerun failed tests and writes JUnit XML. `Apache-2.0`.
+- [Gradle Test Retry](https://github.com/gradle/test-retry-gradle-plugin) - Retries failed tests in the same Gradle task. `Apache-2.0`.
+- [Jest](https://jestjs.io/docs/jest-object#jestretrytimesnumretries-options) - The `jest.retryTimes` setting.
+- [JUnit Pioneer](https://junit-pioneer.org/docs/retrying-test/) - `@RetryingTest` for JUnit Jupiter. `EPL-2.0`.
 - [Maven Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html) - `rerunFailingTestsCount`.
 - [Microsoft.Testing.Platform](https://learn.microsoft.com/en-us/dotnet/core/testing/microsoft-testing-platform-retry) - Retry extension for .NET, with a limit on how many failures qualify.
 - [Node.js test runner](https://nodejs.org/api/test.html) - Can rerun only the tests that failed before.
 - [NUnit](https://docs.nunit.org/articles/nunit/writing-tests/attributes/retry.html) - The `Retry` attribute.
 - [Playwright](https://playwright.dev/docs/test-retries) - Retries, and how workers restart after a failure.
-- [pytest-rerunfailures](https://github.com/pytest-dev/pytest-rerunfailures) - Reruns failed pytest tests. `MPL-2.0`
+- [pytest-rerunfailures](https://github.com/pytest-dev/pytest-rerunfailures) - Reruns failed pytest tests. `MPL-2.0`.
 - [Vitest](https://vitest.dev/config/retry) - Retry count, delay and condition.
 
 ## Hidden state and test order
@@ -126,25 +129,25 @@ Tools that make a rare failure happen often enough to study it.
 
 ### Order and repetition
 
-- [detect-test-pollution](https://github.com/asottile/detect-test-pollution) - Finds which pytest test makes another one fail. `MIT`
+- [detect-test-pollution](https://github.com/asottile/detect-test-pollution) - Finds which pytest test makes another one fail. `MIT`.
 - [Django](https://docs.djangoproject.com/en/stable/ref/django-admin/#cmdoption-test-shuffle) - `test --shuffle` runs tests in random order from a seed.
-- [Go](https://pkg.go.dev/cmd/go#hdr-Testing_flags) - `go test` with `-shuffle` and `-count`.
+- [Go](https://pkg.go.dev/cmd/go#hdr-Testing_flags) - Shuffling and repeating tests with the flags `-shuffle` and `-count`.
 - [GoogleTest](https://google.github.io/googletest/advanced.html) - Repeating and shuffling C++ tests.
-- [minitest-bisect](https://github.com/minitest/minitest-bisect) - Shrinks a random Minitest failure to the few tests that cause it. `MIT`
+- [minitest-bisect](https://github.com/minitest/minitest-bisect) - Shrinks a random Minitest failure to the few tests that cause it. `MIT`.
 - [PHPUnit](https://docs.phpunit.de/en/13.0/textui.html) - Random, reverse and failed-first order.
-- [pytest-randomly](https://github.com/pytest-dev/pytest-randomly) - Shuffles pytest tests and controls random seeds. `MIT`
-- [pytest-repeat](https://github.com/pytest-dev/pytest-repeat) - Repeats chosen pytest tests. `MPL-2.0`
-- [pytest-replay](https://github.com/ESSS/pytest-replay) - Replays the exact order that a parallel worker used. `MIT`
+- [pytest-randomly](https://github.com/pytest-dev/pytest-randomly) - Shuffles pytest tests and controls random seeds. `MIT`.
+- [pytest-repeat](https://github.com/pytest-dev/pytest-repeat) - Repeats chosen pytest tests. `MPL-2.0`.
+- [pytest-replay](https://github.com/ESSS/pytest-replay) - Replays the exact order that a parallel worker used. `MIT`.
 - [RSpec bisect](https://rspec.info/features/3-13/rspec-core/command-line/bisect/) - Finds the smallest set of examples that reproduces a failure.
 
 ### Threads and unspecified behavior
 
-- [Coyote](https://github.com/microsoft/coyote) - Explores the possible orders of concurrent C# code. `MIT`
+- [Coyote](https://github.com/microsoft/coyote) - Explores the possible orders of concurrent C# code. `MIT`.
 - [Go race detector](https://go.dev/doc/articles/race_detector) - Finds data races in Go programs and tests.
-- [goleak](https://github.com/uber-go/goleak) - Fails Go tests that leave goroutines running. `MIT`
-- [Lincheck](https://github.com/JetBrains/lincheck) - Tests concurrent code on the JVM. `MPL-2.0`
-- [Loom](https://github.com/tokio-rs/loom) - Runs Rust tests under many possible thread orders. `MIT`
-- [NonDex](https://github.com/TestingResearchIllinois/NonDex) - Finds Java code that relies on unspecified behavior, such as the order of a HashMap. `MIT`
+- [goleak](https://github.com/uber-go/goleak) - Fails Go tests that leave goroutines running. `MIT`.
+- [Lincheck](https://github.com/JetBrains/lincheck) - Tests concurrent code on the JVM. `MPL-2.0`.
+- [Loom](https://github.com/tokio-rs/loom) - Runs Rust tests under many possible thread orders. `MIT`.
+- [NonDex](https://github.com/TestingResearchIllinois/NonDex) - Finds Java code that relies on unspecified behavior, such as the order of a HashMap. `MIT`.
 - [rr chaos mode](https://robert.ocallahan.org/2016/02/introducing-rr-chaos-mode.html) - How the rr debugger changes thread scheduling to reproduce rare failures.
 - [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html) - Data race detector for C and C++.
 
@@ -153,24 +156,24 @@ Tools that make a rare failure happen often enough to study it.
 ### Time
 
 - [Go synctest](https://pkg.go.dev/testing/synctest) - Runs concurrent Go code with a fake clock.
-- [libfaketime](https://github.com/wolfcw/libfaketime) - Changes the time that one program sees. `GPL-2.0`
+- [libfaketime](https://github.com/wolfcw/libfaketime) - Changes the time that one program sees. `GPL-2.0`.
 - [.NET TimeProvider](https://learn.microsoft.com/en-us/dotnet/standard/datetime/timeprovider-overview) - A clock that tests can replace.
 - [Playwright Clock](https://playwright.dev/docs/clock) - Controls time inside browser tests.
-- [Sinon fake-timers](https://github.com/sinonjs/fake-timers) - Fake timers and dates for JavaScript. `BSD-3-Clause`
-- [time-machine](https://github.com/adamchainz/time-machine) - Sets the current time in Python tests. `MIT`
-- [Timecop](https://github.com/travisjeffery/timecop) - Freezes and moves time in Ruby tests. `MIT`
+- [Sinon fake-timers](https://github.com/sinonjs/fake-timers) - Fake timers and dates for JavaScript. `BSD-3-Clause`.
+- [time-machine](https://github.com/adamchainz/time-machine) - Sets the current time in Python tests. `MIT`.
+- [Timecop](https://github.com/travisjeffery/timecop) - Freezes and moves time in Ruby tests. `MIT`.
 
 ### Network and services
 
-- [Mock Service Worker](https://github.com/mswjs/msw) - Mocks APIs for JavaScript in the browser and Node.js. `MIT`
-- [pytest-socket](https://github.com/miketheman/pytest-socket) - Blocks network calls in pytest, so hidden ones show up. `MIT`
+- [Mock Service Worker](https://github.com/mswjs/msw) - Mocks APIs for JavaScript in the browser and Node.js. `MIT`.
+- [pytest-socket](https://github.com/miketheman/pytest-socket) - Blocks network calls in pytest, so hidden ones show up. `MIT`.
 - [Testcontainers](https://testcontainers.com/) - Throwaway databases and other services in containers, for many languages.
-- [VCR.py](https://github.com/kevin1024/vcrpy) - Records HTTP calls in Python tests and replays them. `MIT`
-- [WireMock](https://github.com/wiremock/wiremock) - Mocks HTTP services. `Apache-2.0`
+- [VCR.py](https://github.com/kevin1024/vcrpy) - Records HTTP calls in Python tests and replays them. `MIT`.
+- [WireMock](https://github.com/wiremock/wiremock) - Mocks HTTP services. `Apache-2.0`.
 
 ### Waiting
 
-- [Awaitility](https://github.com/awaitility/awaitility) - Waits for a condition in Java instead of sleeping. `Apache-2.0`
+- [Awaitility](https://github.com/awaitility/awaitility) - Waits for a condition in Java instead of sleeping. `Apache-2.0`.
 - [Playwright auto-waiting](https://playwright.dev/docs/actionability) - What Playwright checks before each action.
 - [Selenium waits](https://www.selenium.dev/documentation/webdriver/waits/) - Race conditions in browser tests, and how to wait properly.
 
@@ -184,20 +187,20 @@ Tools that make a rare failure happen often enough to study it.
 
 ### Formats
 
+- [Common Test Report Format](https://ctrf.io/) - Open JSON format for test reports.
 - [JUnit XML format](https://llg.cubic.org/docs/junit/) - Description of the format and how Jenkins reads it.
 - [JUnit XML format and examples](https://github.com/sembi-oss/junitxml) - Elements, attributes and common conventions, with examples.
-- [Common Test Report Format](https://ctrf.io/) - Open JSON format for test reports.
 
 ### Viewers
 
-- [Allure Report](https://github.com/allure-framework/allure2) - Reports for many languages. It can also [mark flaky tests](https://allurereport.org/docs/test-stability/) from their history. `Apache-2.0`
+- [Allure Report](https://github.com/allure-framework/allure2) - Reports for many languages. It can also [mark flaky tests](https://allurereport.org/docs/test-stability/) from their history. `Apache-2.0`.
 - [GitLab unit test reports](https://docs.gitlab.com/ci/testing/unit_test_reports/) - JUnit results in merge requests.
-- [Jenkins JUnit plugin](https://github.com/jenkinsci/junit-plugin) - JUnit results and their history in Jenkins. `MIT`
-- [JUnit Report Action](https://github.com/mikepenz/action-junit-report) - JUnit results as checks on GitHub pull requests. `Apache-2.0`
-- [Publish Test Results](https://github.com/EnricoMi/publish-unit-test-result-action) - GitHub Action that publishes unit test results. `Apache-2.0`
-- [ReportPortal](https://github.com/reportportal/reportportal) - Self-hosted server for test reports. `Apache-2.0`
-- [Test Reporter](https://github.com/dorny/test-reporter) - GitHub Action that shows results of several test frameworks. `MIT`
-- [Test Summary](https://github.com/test-summary/action) - GitHub Action that adds results to the job summary. `MIT`
+- [Jenkins JUnit plugin](https://github.com/jenkinsci/junit-plugin) - JUnit results and their history in Jenkins. `MIT`.
+- [JUnit Report Action](https://github.com/mikepenz/action-junit-report) - JUnit results as checks on GitHub pull requests. `Apache-2.0`.
+- [Publish Test Results](https://github.com/EnricoMi/publish-unit-test-result-action) - GitHub Action that publishes unit test results. `Apache-2.0`.
+- [ReportPortal](https://github.com/reportportal/reportportal) - Self-hosted server for test reports. `Apache-2.0`.
+- [Test Reporter](https://github.com/dorny/test-reporter) - GitHub Action that shows results of several test frameworks. `MIT`.
+- [Test Summary](https://github.com/test-summary/action) - GitHub Action that adds results to the job summary. `MIT`.
 
 ## Fewer and faster tests
 
@@ -209,23 +212,23 @@ Tools that make a rare failure happen often enough to study it.
 
 ### Choosing tests
 
-- [bazel-diff](https://github.com/Tinder/bazel-diff) - Lists the Bazel targets affected between two Git revisions. `BSD-3-Clause`
-- [Ekstazi](https://github.com/gliga/ekstazi) - Skips Java tests that a change does not affect. `Apache-2.0`
-- [Nx affected](https://nx.dev/docs/features/ci-features/affected) - Runs only the tasks that a pull request affects. `MIT`
-- [pytest-testmon](https://github.com/tarpas/pytest-testmon) - Runs the pytest tests affected by changed code. `MIT`
-- [STARTS](https://github.com/TestingResearchIllinois/starts) - Chooses Java test classes in Maven projects. `NCSA`
-- [target-determinator](https://github.com/bazel-contrib/target-determinator) - Finds the Bazel targets that changed between two commits. `Apache-2.0`
+- [bazel-diff](https://github.com/Tinder/bazel-diff) - Lists the Bazel targets affected between two Git revisions. `BSD-3-Clause`.
+- [Ekstazi](https://github.com/gliga/ekstazi) - Skips Java tests that a change does not affect. `Apache-2.0`.
+- [Nx affected](https://nx.dev/docs/features/ci-features/affected) - Runs only the tasks that a pull request affects. `MIT`.
+- [pytest-testmon](https://github.com/tarpas/pytest-testmon) - Runs the pytest tests affected by changed code. `MIT`.
+- [STARTS](https://github.com/TestingResearchIllinois/starts) - Chooses Java test classes in Maven projects. `NCSA`.
+- [target-determinator](https://github.com/bazel-contrib/target-determinator) - Finds the Bazel targets that changed between two commits. `Apache-2.0`.
 
 ### Splitting and parallel runs
 
-- [CI::Queue](https://github.com/Shopify/ci-queue) - Shares Ruby tests between many workers through a queue. `MIT`
+- [CI::Queue](https://github.com/Shopify/ci-queue) - Shares Ruby tests between many workers through a queue. `MIT`.
 - [Jest --shard](https://jestjs.io/docs/cli#--shard) - Runs one part of a Jest suite per machine.
-- [parallel_tests](https://github.com/grosser/parallel_tests) - Runs RSpec, Test::Unit and Cucumber on several cores. `MIT`
+- [parallel_tests](https://github.com/grosser/parallel_tests) - Runs RSpec, Test::Unit and Cucumber on several cores. `MIT`.
 - [Playwright sharding](https://playwright.dev/docs/test-sharding) - Splits a Playwright suite over several machines.
-- [pytest-split](https://github.com/jerry-git/pytest-split) - Splits a pytest suite into parts that take equally long. `MIT`
-- [pytest-xdist](https://github.com/pytest-dev/pytest-xdist) - Runs pytest tests in several processes. `MIT`
-- [split-tests-by-timings](https://github.com/r7kamura/split-tests-by-timings) - GitHub Action that splits test files by the times in JUnit XML. `MIT`
-- [TestProf](https://github.com/test-prof/test-prof) - Finds out why a Ruby test suite is slow. `MIT`
+- [pytest-split](https://github.com/jerry-git/pytest-split) - Splits a pytest suite into parts that take equally long. `MIT`.
+- [pytest-xdist](https://github.com/pytest-dev/pytest-xdist) - Runs pytest tests in several processes. `MIT`.
+- [split-tests-by-timings](https://github.com/r7kamura/split-tests-by-timings) - GitHub Action that splits test files by the times in JUnit XML. `MIT`.
+- [TestProf](https://github.com/test-prof/test-prof) - Finds out why a Ruby test suite is slow. `MIT`.
 - [Vitest performance](https://vitest.dev/guide/improving-performance) - Sharding and other ways to speed up Vitest.
 
 ## Books and talks
