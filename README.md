@@ -8,15 +8,15 @@ Every link was opened and checked before it was added. Commercial services have 
 
 ## Where to start
 
-| Your problem | Look at |
-|---|---|
-| A test sometimes fails and you do not know why | [Introductions](#introductions), then [Hidden state and test order](#hidden-state-and-test-order) |
-| It passes alone but fails with the others | [Hidden state and test order](#hidden-state-and-test-order) |
-| It depends on the time, the network or a slow page | [Repeatable tests](#repeatable-tests) |
-| Red builds block everyone while you look for the cause | [Detection and quarantine](#detection-and-quarantine), [Retries](#retries) |
-| You cannot see which tests fail most | [Test reports and history](#test-reports-and-history) |
-| The tests take too long | [Fewer and faster tests](#fewer-and-faster-tests) |
-| You have to convince your team | [How companies handle it](#how-companies-handle-it), [Research](#research) |
+| Your problem                                           | Look at                                                                                           |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| A test sometimes fails and you do not know why         | [Introductions](#introductions), then [Hidden state and test order](#hidden-state-and-test-order) |
+| It passes alone but fails with the others              | [Hidden state and test order](#hidden-state-and-test-order)                                       |
+| It depends on the time, the network or a slow page     | [Repeatable tests](#repeatable-tests)                                                             |
+| Red builds block everyone while you look for the cause | [Detection and quarantine](#detection-and-quarantine), [Retries](#retries)                        |
+| You cannot see which tests fail most                   | [Test reports and history](#test-reports-and-history)                                             |
+| The tests take too long                                | [Fewer and faster tests](#fewer-and-faster-tests)                                                 |
+| You have to convince your team                         | [How companies handle it](#how-companies-handle-it), [Research](#research)                        |
 
 ## Contents
 
