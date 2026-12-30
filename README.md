@@ -66,7 +66,7 @@ Every link was opened and checked before it was added. Commercial services have 
 - [An Empirical Analysis of Flaky Tests](https://mir.cs.illinois.edu/marinov/publications/LuoETAL14FlakyTestsAnalysis.pdf) (2014) - Root causes, from 201 commits that likely fixed flaky tests in 51 projects.
 - [DeFlaker](https://www.jonbell.net/publications/deflaker) - Marks a new failure as flaky when the test did not run any changed code.
 - [iDFlakies](https://mir.cs.illinois.edu/winglam/publications/2019/LamETAL19iDFlakies.pdf) (2019) - A framework to detect and partly classify flaky tests, with a dataset of 422 Java tests.
-- [Understanding Flaky Tests: The Developer's Perspective](https://arxiv.org/abs/1907.01466) (2019) - 21 professional developers classify 200 flaky tests that they fixed.
+- [Understanding Flaky Tests: The Developer's Perspective](https://arxiv.org/abs/1907.01466) (2019) - Classification by 21 professional developers of 200 flaky tests that they fixed.
 - [A Study on the Lifecycle of Flaky Tests](https://www.microsoft.com/en-us/research/publication/a-study-on-the-lifecycle-of-flaky-tests/) (2020) - Flaky tests in Microsoft projects.
 - [De-Flake Your Tests](https://research.google/pubs/de-flake-your-tests-automatically-locating-root-causes-of-flaky-tests-in-code-at-google/) (2020) - Finding the code that makes a test flaky, studied on 428 Google projects.
 - [An Empirical Study of Flaky Tests in Python](https://arxiv.org/abs/2101.09077) (2021) - How common they are in Python and why.
