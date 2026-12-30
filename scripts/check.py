@@ -14,7 +14,7 @@ import sys
 import urllib.request
 
 ENTRY = re.compile(r"^- \[(?P<name>[^\]]+)\]\((?P<url>[^)\s]+)\)(?P<year> \(\d{4}\))? - (?P<text>.+)$")
-LICENSE = re.compile(r" `([A-Za-z0-9.+ -]+)`\.$")
+LICENSE = re.compile(r"(?<=\.) `([A-Za-z0-9.+ -]+)`\.$")
 REPO = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?/?$")
 
 # Sections that are not in alphabetical order.
