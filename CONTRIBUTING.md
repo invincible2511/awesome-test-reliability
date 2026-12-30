@@ -30,10 +30,10 @@ If your project is already here and its description is wrong or out of date, tel
 ## How to write an entry
 
 ```md
-- [Name](https://example.com) - What it does, in one plain sentence. `MIT`
+- [Name](https://example.com) - What it does, in one plain sentence. `MIT`.
 ```
 
-- Say what it does, not how good it is. End with a period.
+- Say what it does, not how good it is. The line ends with a period.
 - Add the license for open source tools and the year for articles and papers.
 - Keep tools in alphabetical order, and articles and papers in order of the year.
 - Use one pull request for each entry, so that each can be discussed on its own.

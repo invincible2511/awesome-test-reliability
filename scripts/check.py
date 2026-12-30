@@ -14,7 +14,7 @@ import sys
 import urllib.request
 
 ENTRY = re.compile(r"^- \[(?P<name>[^\]]+)\]\((?P<url>[^)\s]+)\)(?P<year> \(\d{4}\))? - (?P<text>.+)$")
-LICENSE = re.compile(r" `[A-Za-z0-9.+ -]+`$")
+LICENSE = re.compile(r" `([A-Za-z0-9.+ -]+)`\.$")
 REPO = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?/?$")
 
 # Sections that are not in alphabetical order.
@@ -54,7 +54,7 @@ def check_format(path):
         if re.search("[\u2013\u2014]", line):
             problems.append(f"- Line {number}: use a plain hyphen, comma or colon instead of a dash.")
         if REPO.match(url) and not LICENSE.search(text) and section not in {"Research", "Introductions", "Formats"}:
-            problems.append(f"- Line {number}: add the license of {name} at the end, such as `MIT`.")
+            problems.append(f"- Line {number}: add the license of {name} at the end, such as `` `MIT`. ``")
         key = url.rstrip("/").lower()
         if key in seen:
             problems.append(f"- Line {number}: {name} is already in line {seen[key]}.")
@@ -107,7 +107,7 @@ def check_projects(path):
                 problems.append(f"- {at} had no change since {pushed:%B %Y}.")
         spdx = (repo["licenseInfo"] or {}).get("spdxId")
         if license_text and spdx not in (None, "NOASSERTION"):
-            listed = license_text[0].strip(" `")
+            listed = license_text[1]
             if not spdx.startswith(listed):
                 problems.append(f"- {at} has the license {spdx}, but the list says {listed}.")
     return problems
