@@ -6,6 +6,8 @@ A test suite is only useful when people trust it. This list collects explanation
 
 Every link was opened and checked before it was added. Commercial services have their own section. Corrections and suggestions are welcome, see [contributing](CONTRIBUTING.md).
 
+<!--lint disable double-link-->
+
 ## Contents
 
 - [Where to start](#where-to-start)
@@ -21,7 +23,6 @@ Every link was opened and checked before it was added. Commercial services have 
 - [Fewer and faster tests](#fewer-and-faster-tests)
 - [Books and talks](#books-and-talks)
 
-<!--lint disable double-link-->
 ## Where to start
 
 | Your problem                                           | Look at                                                                                           |
