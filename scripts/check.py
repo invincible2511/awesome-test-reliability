@@ -53,7 +53,7 @@ def check_format(path):
             problems.append(f"- Line {number}: the description of {name} must end with a period.")
         if re.search("[\u2013\u2014]", line):
             problems.append(f"- Line {number}: use a plain hyphen, comma or colon instead of a dash.")
-        if REPO.match(url) and not LICENSE.search(text) and section not in {"Research", "Introductions", "Formats"}:
+        if REPO.match(url) and not LICENSE.search(text) and section not in {"Research", "Introductions", "Formats and converters"}:
             problems.append(f"- Line {number}: add the license of {name} at the end, such as `` `MIT`. ``")
         key = url.rstrip("/").lower()
         if key in seen:
@@ -81,7 +81,7 @@ def check_projects(path):
         if m and (r := REPO.match(m["url"])):
             wanted[f"{r[1]}/{r[2]}"] = number, LICENSE.search(m["text"])
     names = list(wanted)
-    fields = "nameWithOwner isArchived pushedAt licenseInfo { spdxId }"
+    fields = "nameWithOwner isArchived licenseInfo { spdxId } defaultBranchRef { target { ... on Commit { committedDate } } }"
     query = "{" + " ".join(
         f"r{i}: repository(owner: {json.dumps(n.split('/')[0])}, name: {json.dumps(n.split('/')[1])}) {{ {fields} }}"
         for i, n in enumerate(names)) + "}"
@@ -102,9 +102,11 @@ def check_projects(path):
         if repo["isArchived"]:
             problems.append(f"- {at} is archived.")
         else:
-            pushed = datetime.datetime.fromisoformat(repo["pushedAt"].replace("Z", "+00:00"))
-            if (now - pushed).days > STALE_DAYS and name not in FINISHED:
-                problems.append(f"- {at} had no change since {pushed:%B %Y}.")
+            # Not pushedAt, which also changes when a bot pushes a branch.
+            commit = repo["defaultBranchRef"]["target"]["committedDate"]
+            changed = datetime.datetime.fromisoformat(commit.replace("Z", "+00:00"))
+            if (now - changed).days > STALE_DAYS and name not in FINISHED:
+                problems.append(f"- {at} had no change since {changed:%B %Y}.")
         spdx = (repo["licenseInfo"] or {}).get("spdxId")
         if license_text and spdx not in (None, "NOASSERTION"):
             listed = license_text[1]
