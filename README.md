@@ -79,9 +79,9 @@ Every link was opened and checked before it was added. Commercial services have 
 - [A Survey of Flaky Tests](https://philmcminn.com/publications/parry2021.pdf) (2021) - Reviews 76 papers on causes, costs, detection and repair. A good first paper.
 - [Test Flakiness' Causes, Detection, Impact and Responses](https://arxiv.org/abs/2212.00908) (2022) - A review of both academic and practical sources.
 - [An Empirical Study of Flaky Tests in JavaScript](https://arxiv.org/abs/2207.01047) (2022) - Causes and fixes in 452 commits, with concurrency as the most common cause.
-- [A Survey on How Test Flakiness Affects Developers](https://arxiv.org/abs/2203.00483) (2022) - 335 developers and testers worry more about lost trust than about the cost of reruns.
+- [A Survey on How Test Flakiness Affects Developers](https://arxiv.org/abs/2203.00483) (2022) - Developers and testers (335 of them) worry more about lost trust than about the cost of reruns.
 - [The Importance of Discerning Flaky from Fault-triggering Test Failures](https://arxiv.org/abs/2302.10594) (2023) - Why a very precise prediction of flaky tests in Chromium still hides many real faults.
-- [The Effects of Computational Resources on Flaky Tests](https://arxiv.org/abs/2310.12132) (2023) - 46.5% of the flaky tests in 52 projects depended on the available CPU and memory.
+- [The Effects of Computational Resources on Flaky Tests](https://arxiv.org/abs/2310.12132) (2023) - Almost half (46.5%) of the flaky tests in 52 projects depended on the available CPU and memory.
 - [Systemic Flakiness](https://arxiv.org/abs/2504.16777) (2025) - Flaky tests that fail together because they share a cause.
 - [FlakyGuard](https://arxiv.org/abs/2511.14002) (2025) - Repairs flaky tests with a language model, and how many of the fixes developers accepted.
 - [Understanding and Detecting Flaky Builds in GitHub Actions](https://arxiv.org/abs/2602.02307) (2026) - How often builds of 1,960 Java projects were rerun, and how many of those were flaky.
@@ -152,7 +152,7 @@ Tools that make a rare failure happen often enough to study it.
 - [JUnit](https://docs.junit.org/current/writing-tests/test-execution-order.html) - Random order of test methods and classes, with a seed.
 - [Maven Surefire runOrder](https://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html#runOrder) - Random or failed-first order, and a seed to repeat it.
 - [minitest-bisect](https://github.com/minitest/minitest-bisect) - Shrinks a random Minitest failure to the few tests that cause it. `MIT`.
-- [Mix](https://hexdocs.pm/mix/Mix.Tasks.Test.html) - `mix test` with `--repeat-until-failure` and `--partitions` for Elixir.
+- [Mix](https://hexdocs.pm/mix/Mix.Tasks.Test.html) - Elixir's test task has `--repeat-until-failure` and `--partitions`.
 - [PHPUnit](https://docs.phpunit.de/en/13.0/textui.html) - Random, reverse and failed-first order.
 - [pytest-find-dependencies](https://github.com/mrbean-bremen/pytest-find-dependencies) - Runs pytest tests forwards and backwards, then searches for the test that makes another one fail. `MIT`.
 - [pytest-randomly](https://github.com/pytest-dev/pytest-randomly) - Shuffles pytest tests and controls random seeds. `MIT`.
