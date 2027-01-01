@@ -24,6 +24,20 @@ jobs:
           args: --config lychee.toml --accept 200..=299,429 README.md CONTRIBUTING.md
           output: links.md
           fail: false
+      # Some sites are down for a few minutes. Report only links that fail twice.
+      - name: Wait before checking again
+        if: steps.links.outputs.exit_code != 0
+        run: sleep 600
+      - name: Links again
+        if: steps.links.outputs.exit_code != 0
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        id: again
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          args: --config lychee.toml --accept 200..=299,429 README.md CONTRIBUTING.md
+          output: links.md
+          fail: false
       - name: Projects
         id: projects
         env:
@@ -38,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          LINKS: ${{ steps.links.outputs.exit_code }}
+          LINKS: ${{ steps.again.outputs.exit_code || steps.links.outputs.exit_code }}
           PROJECTS: ${{ steps.projects.outputs.code }}
         run: |
           title="Entries that need a look"
